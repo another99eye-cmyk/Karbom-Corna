@@ -1,0 +1,309 @@
+html{
+    font-size: 10px;
+    scroll-behavior: smooth;
+}
+
+body{
+    width: 100vw;
+    height: 100vh;
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Poppins', sans-serif;
+    background: #f5f5f5;
+    color: #333;
+}
+
+/*Sidebar*/
+.sidebar{
+    width: 18rem;
+    height: 100vh;
+    position: fixed;
+    top: 0;
+    left: 0;
+    padding: 1.5rem;
+    border-right: 0.1rem solid #34495e;
+    display: flex;
+    justify-content: left;
+    flex-direction: column;
+    transition: all 0.3s ease;
+    z-index: 3;
+    background: #f5f5f5;
+}
+
+.sidebar .sidebarHead{
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+}
+
+.sidebar .sidebarHead .logo{
+    width: 3rem;
+    height: 3rem;
+    display: block;
+    overflow: visible;
+    position: fixed;
+    transition: all .3s ease;
+}
+
+.sidebar .sidebarHead .sidebarText{
+    height: 2.5rem;
+    font-size: 2rem;
+    font-family: 'Space Grotesk', sans-serif;
+    letter-spacing: -0.1rem;
+    margin-left: 3rem;
+    overflow-y: hidden;
+    transition: all .3s ease;
+}
+
+.sidebar .sidebarHead i{
+    font-size: 1.8rem;
+    padding: .6rem;
+    color: #333;
+    margin-right: 1.5rem;
+    transition: transform 0.3s ease;
+    position: absolute;
+    right: 0;
+}
+
+.sidebar i:hover{
+    color: #0088d6;
+}
+
+.sidebarContent{
+    margin-top: 3rem;
+    display: flex;
+    flex-direction: column;
+}
+
+.sidebar .sidebarContent i{
+    width: 2rem;
+    height: 2rem;
+    font-size: 1.7rem;
+    color: #333;
+    margin-right: 1rem;
+    transition: transform 0.3s ease;
+    position: fixed;
+    margin-left: 1rem;
+}
+
+.sidebar .sidebarContent .sidebarItem{
+    display: flex;
+    align-items: center;
+    padding: 1rem 0;
+    cursor: pointer;
+    transition: color 0.3s ease;
+    text-decoration: none;
+}
+
+.sidebar .sidebarContent .sidebarItemText{
+    text-decoration: none;
+    height: 2rem;
+    font-size: 1.5rem;
+    margin-left: 5rem;
+    color:#333;
+    overflow-y: hidden;
+    font-family: 'Space Grotesk', 'Poppins', sans-serif;
+    font-weight: 600;
+    letter-spacing: -0.02rem;
+}
+
+.sidebarItem i,
+.sidebarItem .sidebarItemText {
+    transition: color 0.3s ease;
+}
+
+/* Hover effect — both text and icon change color */
+.sidebarItem:hover i,
+.sidebarItem:hover .sidebarItemText {
+    color: #0088d6;
+}
+
+.sidebar.collapsed {
+    width: 2rem;
+    transition: all 0.3s ease;
+}
+
+.sidebar.collapsed .sidebarItemText,
+.sidebar.collapsed .sidebarText {
+    opacity: 0%;
+}
+
+.sidebar.collapsed .sidebarItem {
+    justify-content: center;
+}
+
+.sidebar.collapsed .fa-angle-left {
+    transform: rotate(180deg);
+}
+
+@media (max-width: 800px) {
+    .sidebar {
+        position: absolute;
+        height: 100%;
+    }
+}
+
+/*pageContent*/
+.pageContent{
+    width: 100vw;
+    height: 100vh;
+    overflow: hidden;
+    transition: all 0.3s ease;
+}
+
+.pageContent nav{
+    width: 100%;
+    height: 5rem;
+    background: #f5f5f5;
+    position: fixed;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    flex-direction: row;
+    border-bottom: 0.1rem solid #333;
+    z-index: 2;
+}
+
+.pageContent nav a{
+    text-decoration: none;
+    color: #f5f5f5;
+    background: #0088d6;
+    border: 0.15rem solid transparent;
+    border-radius: 0.4rem;
+    padding: 0.8rem 1.4rem;
+    font-size: 1.4rem;
+    margin-right: 5rem;
+    transition: color 0.3s ease;
+    font-family: 'Space Grotesk', 'Poppins', sans-serif;
+    font-weight: 600;
+    letter-spacing: -0.02rem;
+}
+
+.pageContent nav a:hover{
+    background: transparent;
+    color: #0088d6;
+    border: 0.15rem solid #0088d6;
+}
+
+/*Main Content*/
+.mainCont{
+    width:100vw;
+    height: 100vh;
+    background: transparent;
+    z-index: 1;
+}
+
+/* HERO SECTION */
+.hero {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 6rem 10%;
+    min-height: 70rem;
+    color: #222;
+    font-family: 'Poppins', sans-serif;
+}
+
+.hero-content {
+    max-width: 50%;
+}
+
+.hero-title {
+    font-size: 4rem;
+    line-height: 1.2;
+    font-weight: 700;
+    margin-bottom: 2rem;
+}
+
+.hero-title span {
+    color: #0088d6;
+}
+
+.hero-subtitle {
+    font-size: 1.8rem;
+    line-height: 1.6;
+    margin-bottom: 3rem;
+    color: #555;
+}
+
+.hero-buttons {
+    display: flex;
+    gap: 2rem;
+}
+
+.btn {
+    padding: 1.4rem 3rem;
+    font-size: 1.6rem;
+    font-weight: 600;
+    border-radius: 0.8rem;
+    text-decoration: none;
+    transition: all 0.3s ease;
+}
+
+.btn.primary {
+    background-color: #0088d6;
+    color: #fff;
+}
+
+.btn.primary:hover {
+    background-color: #0070b3;
+}
+
+.btn.secondary {
+    border: 0.2rem solid #0088d6;
+    color: #0088d6;
+}
+
+.btn.secondary:hover {
+    background-color: #0088d6;
+    color: #fff;
+}
+
+.hero-image {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.hero-image img {
+    width: 90%;
+    max-width: 500px;
+    animation: float 4s ease-in-out infinite;
+}
+
+/* Floating animation for visual life */
+@keyframes float {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-10px);
+    }
+}
+
+/* Responsive Design */
+@media (max-width: 900px) {
+    .hero {
+        flex-direction: column;
+        text-align: center;
+        padding: 5rem 5%;
+        min-height: auto;
+    }
+
+    .hero-image {
+        margin-top: 4rem;
+    }
+
+    .hero-title {
+        font-size: 3.2rem;
+    }
+
+    .hero-subtitle {
+        font-size: 1.6rem;
+    }
+    .hero-content {
+        max-width: 600px;
+    }
+}
